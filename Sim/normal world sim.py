@@ -15,4 +15,4 @@ for i in range(6000):
     updater(bodyList, transporterList)
     print(satellite.position.x, satellite.position.y, satellite.position.z)
     print("--------------------------------------------------------------------")
-    time.sleep(0.05)
+    time.sleep(0.005)

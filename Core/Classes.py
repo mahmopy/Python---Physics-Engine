@@ -14,9 +14,11 @@ class Vector3:
         return Vector3(self.x / other, self.y / other, self.z / other)
 
     def __mul__(self, other):
-        self.x = self.x * other
-        self.y = self.y * other
-        self.z = self.z * other
+        return Vector3(
+            self.x * other,
+            self.y * other,
+            self.z * other
+        )
 
     def __rmul__(self, other):
         self.x = self.x * other
@@ -29,8 +31,13 @@ class Force:
     def __init__(self, force: float, direction: Vector3):
         self.force = force
         self.direction = direction
+
     def __truediv__(self, other):
-        return Vector3(self.direction.x / other, self.direction.y / other, self.direction.z / other)
+        return Vector3(
+            self.force * self.direction.x / other,
+            self.force * self.direction.y / other,
+            self.force * self.direction.z / other
+        )
 
 class Body:
     name: string
@@ -50,9 +57,9 @@ class Body:
 
 class FrameTransporter:
     bodyName: string
-    newVelocity: float
-    newPosition: float
-    def __init__(self, newVelocity: float, newPosition: float, bodyName: string):
+    newVelocity: Vector3
+    newPosition: Vector3
+    def __init__(self, newVelocity: Vector3, newPosition: Vector3, bodyName: string):
         self.newVelocity = newVelocity
         self.newPosition = newPosition
         self.bodyName = bodyName

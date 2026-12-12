@@ -8,6 +8,7 @@ from .Classes import FrameTransporter
 def addPhysics(body: Body, bodyList: list[Body], delta_time: float):
     forces = []
     for otherBody in bodyList:
+        #This code calculates the force of between two objects
         if otherBody is body: continue
         distanceF = distance(otherBody.position, body.position)
         gC = 6.674 * 10**-11
@@ -34,6 +35,7 @@ def distance(a, b):
     )
 
 def additionForces(list: []):
+    #This function calculates the R (resultant vector)
     additionVector3: Vector3 = Vector3(0, 0, 0)
 
     for force in list:
@@ -45,4 +47,4 @@ def additionForces(list: []):
     return Force(newForceMag, newForceDir)
 
 def additionVectors(a: Vector3, b:Vector3, dt: float):
-    return Vector3((a.x + b.x) * dt, (a.y + b.y) * dt, (a.z + b.z) * dt)
+    return Vector3(a.x + b.x * dt, a.y + b.y * dt, a.z + b.z * dt)
